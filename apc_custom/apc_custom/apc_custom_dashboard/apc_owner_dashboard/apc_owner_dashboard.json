@@ -1,0 +1,43 @@
+{
+ "cards": [
+  {
+   "card": "Sales Orders Count"
+  },
+  {
+   "card": "Purchase Orders Count"
+  },
+  {
+   "card": "GSM sales card"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "Work Order Analysis",
+   "width": "Half"
+  },
+  {
+   "chart": "Quality Inspections",
+   "width": "Half"
+  },
+  {
+   "chart": "Completed Projects",
+   "width": "Half"
+  },
+  {
+   "chart": "Profit and Loss",
+   "width": "Half"
+  }
+ ],
+ "creation": "2026-12-12 16:38:15.369670",
+ "dashboard_name": "APC Owner Dashboard",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "modified": "2026-12-12 16:41:44.498014",
+ "modified_by": "Administrator",
+ "module": "APC Custom",
+ "name": "APC Owner Dashboard",
+ "owner": "Administrator"
+}

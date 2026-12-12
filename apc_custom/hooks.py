@@ -5,6 +5,38 @@ app_description = "App for Customisations"
 app_email = "harininatarajan2706@gmail.com"
 app_license = "mit"
 
+doc_events = {
+    "Quality Inspection": {
+        "on_submit": "apc_custom.events.quality_inspection.send_rejection_mail"
+    },
+    "BOM":{
+        "before_submit":[
+            "apc_custom.events.bom.check_print_design",
+            "apc_custom.events.bom.validate_paper_spec"
+        ]
+    },
+    "Stock Entry": {
+        "validate": "apc_custom.events.stock_entry.check_cutting_yield"
+    }
+}
+scheduler_events={
+    "* * * * *":[
+        "apc_custom.events.tasks.send_overdue_reminders"
+    ]
+}
+override_doctype_class={
+    "Auto Email Report":"apc_custom.events.apc_auto_email_report.APCAutoEmailReport"
+}
+
+fixtures = [
+    {"dt": "Role", "filters": [["name", "in", [
+        "apc production manager", "apc sales executive", "apc Warehouse Staff"]]]},
+    {"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Pending", "Approved", "Rejected"]]]},
+    {"dt": "Workflow Action Master", "filters": [["name", "in", ["Approve", "Reject", "Resubmit", "Send for Approval"]]]},
+    {"dt": "Workflow", "filters": [["name", "in", ["APC Print design approval"]]]},
+    {"dt": "Custom DocPerm", "filters": [["parent", "in", ["Print Design Approval", "Sales Order"]]]},
+    "Client Script",
+]
 # Apps
 # ------------------
 
